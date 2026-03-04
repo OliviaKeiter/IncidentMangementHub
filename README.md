@@ -27,7 +27,7 @@ Portfolio Export (CSV/XLSX)
   Load and validate data → select review type
   → customize thresholds → generate AI prompts
         ↓
-  DfM_Input_*.csv  →  [External AI Processing]  →  BulkPromptResponse.csv
+  AI_Input_*.csv  →  [External AI Processing]  →  PromptResponse.csv
         ↓
   [Stage 2: Report Generation & Review]
   Parse AI responses → inline editing → generate Excel reports
@@ -46,8 +46,8 @@ All processing runs locally. The only external call is the manual AI prompt uplo
 ## Key Features
 
 ### Review Pipeline
-- **9 review types** — Standard, Executive Summary, IM Escalation, Customer Communication, LRC 30-Day, LRC 100-Day, After Action, ICM & Bug Detection, Reactive Support Summary
-- **Configurable escalation thresholds** injected directly into AI prompts (Sev B/C days, pending customer grace period, LRC warning/critical bands)
+- **9 review types** — Standard, Executive Summary, IM Escalation, Customer Communication, Long Running 30-Day, Long Running 100-Day, After Action, Internal Case & Bug Detection, Reactive Support Summary
+- **Configurable escalation thresholds** injected directly into AI prompts (Sev B/C days, pending customer grace period, Long-running warning/critical bands)
 - **Prompt template management** — save, load, and import/export named templates as JSON
 - **Report formatting templates** — column order, color scheme, grouping mode, all persistable
 
@@ -74,7 +74,7 @@ All processing runs locally. The only external call is the manual AI prompt uplo
 
 ### Analytics
 - **Insights & Forecasting** — heatmaps, sentiment gauge, LRC 100-day forecast alerts, CSAT recovery tracking, month-over-month comparison
-- **Dependencies & Portfolio** — linked case clustering by shared ICM/Bug IDs, customer drilldown, parent-child relationship suggestions
+- **Dependencies & Portfolio** — linked case clustering by shared Internal Case/Bug IDs, customer drilldown, parent-child relationship suggestions
 - **WINS tab** — baseline vs. current customer movement, top-5 wins summary card
 - **Leaderboard** — reviewer rankings, badges, monthly goal tracking
 
@@ -120,7 +120,7 @@ Or from terminal:
 python -m streamlit run _internal/streamlit_app.py
 ```
 
-See `USER GUIDES/` for full setup docs including network share workspace configuration, Outlook integration troubleshooting, and weekly scheduler setup.
+See `USER GUIDES/` for full setup docs, including network share workspace configuration, Outlook integration troubleshooting, and weekly scheduler setup.
 
 ---
 
@@ -179,7 +179,7 @@ Start review
 
 Time savings calculated against a 2.5-minute-per-case manual review baseline. Formula: `1 - (assisted_time / manual_time)`.
 
-Default value rate: $75/hour (configurable). Monetary tracking is optional — the dashboard also supports non-dollar KPIs including cases-per-reviewer-hour, escalation prevention rate, and customer sentiment recovery ratio.
+Default value rate: $75/hour (configurable). Monetary tracking is optional — the dashboard also supports non-dollar KPIs, including cases-per-reviewer-hour, escalation prevention rate, and customer sentiment recovery ratio.
 
 Power BI export includes pre-built time dimensions and efficiency ratios. Sample DAX formulas in `spec.md`.
 
